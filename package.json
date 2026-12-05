@@ -1,0 +1,106 @@
+{
+  "name": "electric-effect",
+  "version": "0.0.0",
+  "description": "Server-hosted effect/ui over the wire — live reactive UIs with WireHost, ClientLeaf (BrowserHost), reconnect frame replay, and LiveCollection IVM",
+  "keywords": [
+    "effect",
+    "effect-ui",
+    "electric-effect",
+    "ivm",
+    "live-ui",
+    "realtime",
+    "server-driven-ui",
+    "sse",
+    "ssr",
+    "typescript"
+  ],
+  "homepage": "https://github.com/bjacobso/electric-effect#readme",
+  "bugs": {
+    "url": "https://github.com/bjacobso/electric-effect/issues"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bjacobso/electric-effect.git"
+  },
+  "files": [
+    "dist",
+    "client",
+    "LICENSE",
+    "README.md"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./Protocol": {
+      "types": "./dist/Protocol.d.ts",
+      "import": "./dist/Protocol.js"
+    },
+    "./WireHost": {
+      "types": "./dist/WireHost.d.ts",
+      "import": "./dist/WireHost.js"
+    },
+    "./Session": {
+      "types": "./dist/Session.d.ts",
+      "import": "./dist/Session.js"
+    },
+    "./ClientLeaf": {
+      "types": "./dist/ClientLeaf.d.ts",
+      "import": "./dist/ClientLeaf.js"
+    },
+    "./LiveCollection": {
+      "types": "./dist/LiveCollection.d.ts",
+      "import": "./dist/LiveCollection.js"
+    },
+    "./browser": {
+      "types": "./dist/browser.d.ts",
+      "import": "./dist/browser.js"
+    },
+    "./client/electric.js": "./client/electric.js"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "scripts": {
+    "build": "tsdown",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "format": "oxfmt --write src test examples/board/src examples/board/test/electric-board.test.ts package.json tsconfig.json tsconfig.build.json tsdown.config.ts vitest.config.ts turbo.json .oxlintrc.json .oxfmtrc.json .github",
+    "format:check": "oxfmt --check src test examples/board/src examples/board/test/electric-board.test.ts package.json tsconfig.json tsconfig.build.json tsdown.config.ts vitest.config.ts turbo.json .oxlintrc.json .oxfmtrc.json .github",
+    "lint": "oxlint --deny-warnings src test",
+    "lint:fix": "pnpm lint --fix",
+    "check": "turbo run typecheck lint format:check test",
+    "prepublishOnly": "pnpm check",
+    "changeset": "changeset",
+    "version-packages": "changeset version",
+    "release": "pnpm build && changeset publish",
+    "dev:board": "tsx watch examples/board/src/main.ts"
+  },
+  "devDependencies": {
+    "@changesets/cli": "^3.1.0",
+    "@effect/platform-node": "4.2.0",
+    "@types/node": "26.6.11",
+    "effect": "4.2.0",
+    "esbuild": "0.28.2",
+    "oxfmt": "0.81.0",
+    "oxlint": "1.96.0",
+    "rolldown": "^1.4.0",
+    "tsdown": "0.23.8",
+    "tsx": "^4.23.15",
+    "turbo": "2.11.13",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
+  },
+  "peerDependencies": {
+    "effect": "^4.2.0"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "packageManager": "pnpm@10.20.0"
+}
