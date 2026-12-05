@@ -64,7 +64,8 @@ NodeRuntime.runMain(Layer.launch(AppLayer));
 | Module | Export | Role |
 | --- | --- | --- |
 | `WireHost` | `electric-effect/WireHost` | Virtual DOM `Renderer.Host` that assigns monotonic node IDs, serializes initial SSR HTML + `__electric_init__`, records batched `WireFrame` patches in a bounded replay buffer, and generates full-DOM snapshots on buffer eviction. |
-| `Session` | `electric-effect/Session` | `HttpRouter` integration (`Session.serve`) managing per-tab `LiveSession` lifecycles, idle eviction, SSE streaming with `Last-Event-ID` replay, event dispatch, and introspection endpoints. |
+| `Session` | `electric-effect/Session` | Runtime-agnostic `HttpRouter` integration (`Session.serve`, `Session.toWebHandler`) and `SessionStore` / `SessionIdGenerator` Effect services managing per-tab `LiveSession` lifecycles, idle eviction, SSE streaming with `Last-Event-ID` replay, event dispatch, and introspection endpoints. |
+| `ClientScript` | `electric-effect/ClientScript` | Embedded browser runtime (`ELECTRIC_CLIENT_JS`) and injectable `ClientScript` Effect service (`ClientScript.layerDefault` / `ClientScript.layer(code)`) with zero `node:fs` dependencies. |
 | `Protocol` | `electric-effect/Protocol` | Effect `Schema` definitions for `PatchOp`, `WireFrame`, `ClientEvent`, `InitPayload`, and `SnapshotPayload`. |
 | `ClientLeaf` | `electric-effect/ClientLeaf` | Server-side declarative marker (`ClientLeaf.define`) that renders `<electric-client data-leaf="..." data-props="...">` placeholders and wires custom leaf events back to server messages. |
 | `browser` | `electric-effect/browser` | Browser-side `registerClientLeaves` helper that defines `<electric-client>` using `effect/ui/html`'s `BrowserHost.mountEffect` for zero-latency client islands. |
@@ -81,6 +82,31 @@ When mounted with `Session.serve(Component, { path: "/", prefix: "/_electric" })
 - `GET /_electric/inspect/:sessionId` — Returns the live `Model` JSON for the session (homoiconic state inspection).
 - `POST /_electric/dispatch/:sessionId` — Decodes and dispatches a typed `Message` directly into the live session's `update` loop.
 - `GET /_electric/electric.js` — Serves the browser applier script.
+
+## Cloudflare Durable Objects
+
+`electric-effect` has **zero `node:*` dependencies** in `src/` and runs directly inside Cloudflare Durable Objects, Workers, Deno, Bun, or Node using `Session.toWebHandler`:
+
+```ts
+import { DurableObject } from "cloudflare:workers";
+import { Session } from "electric-effect";
+import { Counter } from "./Counter.js";
+
+export class CounterRoom extends DurableObject {
+  private readonly electric = Session.toWebHandler(Counter, {
+    path: "/",
+    title: "Counter Room",
+    props: {},
+    disableLogger: true,
+  });
+
+  override fetch(request: Request): Promise<Response> {
+    return this.electric.handler(request);
+  }
+}
+```
+
+You can also customize `SessionStore`, `ClientScript`, or `SessionIdGenerator` via Effect `Layer`s using the `layer` option on `Session.toWebHandler` or `Layer.provide(...)` on `Session.serve`.
 
 ## Running the Kanban Board Example
 

@@ -52,6 +52,10 @@
       "types": "./dist/ClientLeaf.d.ts",
       "import": "./dist/ClientLeaf.js"
     },
+    "./ClientScript": {
+      "types": "./dist/ClientScript.d.ts",
+      "import": "./dist/ClientScript.js"
+    },
     "./LiveCollection": {
       "types": "./dist/LiveCollection.d.ts",
       "import": "./dist/LiveCollection.js"
@@ -67,8 +71,9 @@
     "provenance": true
   },
   "scripts": {
-    "build": "tsdown",
-    "typecheck": "tsc --noEmit",
+    "sync:client": "node scripts/sync-client-script.mjs",
+    "build": "pnpm sync:client && tsdown",
+    "typecheck": "tsc --noEmit -p tsconfig.build.json && tsc --noEmit",
     "test": "vitest run",
     "format": "oxfmt --write src test examples/board/src examples/board/test/electric-board.test.ts package.json tsconfig.json tsconfig.build.json tsdown.config.ts vitest.config.ts turbo.json .oxlintrc.json .oxfmtrc.json .github",
     "format:check": "oxfmt --check src test examples/board/src examples/board/test/electric-board.test.ts package.json tsconfig.json tsconfig.build.json tsdown.config.ts vitest.config.ts turbo.json .oxlintrc.json .oxfmtrc.json .github",
