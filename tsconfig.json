@@ -17,6 +17,7 @@
     "src/**/*.ts",
     "test/**/*.ts",
     "examples/board/src/**/*.ts",
-    "examples/board/test/electric-board.test.ts"
+    "examples/board/test/electric-board.test.ts",
+    "examples/board/test/e2e/electric-board.test.ts"
   ]
 }

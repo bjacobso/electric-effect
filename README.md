@@ -119,6 +119,8 @@ pnpm dev:board
 
 Open `http://localhost:3000` in two browser tabs to see live cross-tab updates, inspect live state at `/_electric/inspect/<sessionId>`, or run the test suite with `pnpm check`.
 
+Run the Playwright browser tests with `pnpm test:e2e` (first time: `pnpm exec playwright install chromium`).
+
 ## License
 
 MIT
